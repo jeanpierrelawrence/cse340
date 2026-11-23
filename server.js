@@ -1,4 +1,5 @@
 import express from 'express';
+import session from 'express-session';
 import { fileURLToPath } from 'url';
 import path from 'path';
 import { testConnection } from './src/models/db.js';
@@ -12,7 +13,52 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
+// Allow Express to receive and process common POST data
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Session middleware
+app.use(
+    session({
+        secret: process.env.SESSION_SECRET || 'cse340-secret-key',
+        resave: false,
+        saveUninitialized: true,
+        cookie: { maxAge: 1000 * 60 * 60 }
+    })
+);
+
+// Flash message middleware
+app.use((req, res, next) => {
+    if (!req.session.flash) {
+        req.session.flash = {};
+    }
+
+    req.flash = (type, message) => {
+        if (type && message) {
+            if (!req.session.flash[type]) {
+                req.session.flash[type] = [];
+            }
+            req.session.flash[type].push(message);
+            return;
+        }
+
+        if (type) {
+            const messages = req.session.flash[type] || [];
+            delete req.session.flash[type];
+            return messages;
+        }
+
+        const allMessages = req.session.flash;
+        req.session.flash = {};
+        return allMessages;
+    };
+
+    res.locals.flash = req.flash;
+    next();
+});
+
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'src/views'));
 

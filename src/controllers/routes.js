@@ -1,6 +1,6 @@
 import express from 'express';
 import { showHomePage } from './index.js';
-import { showOrganizationsPage, showOrganizationDetailsPage } from './organizations.js';
+import { showOrganizationsPage, showOrganizationDetailsPage, showNewOrganizationForm, processNewOrganizationForm } from './organizations.js';
 import { showProjectsPage, showProjectDetailsPage } from './projects.js';
 import { showCategoriesPage, showCategoryDetailsPage } from './categories.js';
 import { testErrorPage } from './errors.js';
@@ -15,5 +15,8 @@ router.get('/project/:id', showProjectDetailsPage);
 router.get('/categories', showCategoriesPage);
 router.get('/category/:id', showCategoryDetailsPage);
 router.get('/test-error', testErrorPage);
+router.get('/new-organization', showNewOrganizationForm);
+
+router.post('/new-organization', processNewOrganizationForm);
 
 export default router;
