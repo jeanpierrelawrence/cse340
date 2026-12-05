@@ -15,7 +15,9 @@
                 <span><%= organizationDetails.contact_email %></span>
             </div>
         </div>
-        <p><a href="/edit-organization/<%= organizationDetails.organization_id %>" class="btn">Edit Organization</a></p>
+        <% if (user && user.role_name === 'admin') { %>
+            <p><a href="/edit-organization/<%= organizationDetails.organization_id %>" class="btn">Edit Organization</a></p>
+        <% } %>
     </div>
 
     <h2 class="section-heading">Service Projects</h2>

@@ -3,7 +3,9 @@
 <main class="container">
     <h1><%= title %></h1>
     <p class="intro-text">Explore our service categories:</p>
-    <p><a href="/new-category" class="btn">Add a New Category</a></p>
+    <% if (user && user.role_name === 'admin') { %>
+        <p><a href="/new-category" class="btn">Add a New Category</a></p>
+    <% } %>
 
     <div class="card-grid">
         <% categories.forEach(category => { %>

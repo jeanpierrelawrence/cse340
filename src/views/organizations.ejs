@@ -3,7 +3,9 @@
 <main class="container">
     <h1><%= title %></h1>
     <p class="intro-text">Here are a few of our partner organizations:</p>
-    <p><a href="/new-organization" class="btn">Add a new organization</a></p>
+    <% if (user && user.role_name === 'admin') { %>
+        <p><a href="/new-organization" class="btn">Add a New Organization</a></p>
+    <% } %>
     <div class="card-grid">
         <% organizations.forEach(organization => { %>
             <div class="card">

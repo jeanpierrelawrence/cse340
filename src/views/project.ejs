@@ -20,8 +20,10 @@
                 <a href="/organization/<%= projectDetails.organization_id %>"><strong><%= projectDetails.organization_name %></strong></a>
             </div>
         </div>
-        <p><a href="/edit-project/<%= projectDetails.project_id %>" class="btn">Edit Project</a></p>
-        <p><a href="/assign-categories/<%= projectDetails.project_id %>" class="btn">Edit Categories</a></p>
+        <% if (user && user.role_name === 'admin') { %>
+            <p><a href="/edit-project/<%= projectDetails.project_id %>" class="btn">Edit Project</a></p>
+            <p><a href="/assign-categories/<%= projectDetails.project_id %>" class="btn">Edit Categories</a></p>
+        <% } %>
 
         <% if (categories && categories.length > 0) { %>
             <div class="category-tags">
