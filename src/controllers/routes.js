@@ -31,7 +31,16 @@ import {
     processEditCategoryForm,
     categoryValidation
 } from './categories.js';
+
 import { testErrorPage } from './errors.js';
+
+import {
+    showUserRegistrationForm,
+    processUserRegistrationForm,
+    showLoginForm,
+    processLoginForm,
+    processLogout
+} from './users.js';
 
 const router = express.Router();
 
@@ -66,5 +75,12 @@ router.post('/assign-categories/:projectId', processAssignCategoriesForm);
 
 // Error test route
 router.get('/test-error', testErrorPage);
+
+// Authentication routes
+router.get('/register', showUserRegistrationForm);
+router.post('/register', processUserRegistrationForm);
+router.get('/login', showLoginForm);
+router.post('/login', processLoginForm);
+router.get('/logout', processLogout);
 
 export default router;
