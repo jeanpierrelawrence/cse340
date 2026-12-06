@@ -6,6 +6,21 @@
     <div class="detail-card">
         <p class="org-description"><%= projectDetails.description %></p>
 
+        <% if (typeof isLoggedIn !== 'undefined' && isLoggedIn) { %>
+            <section class="volunteer-section">
+                <% if (isVolunteering) { %>
+                    <p>You are volunteering for this project.</p>
+                    <a href="/project/<%= projectDetails.project_id %>/unvolunteer" class="btn btn-secondary">
+                        Remove Volunteer Signup
+                    </a>
+                <% } else { %>
+                    <a href="/project/<%= projectDetails.project_id %>/volunteer" class="btn">
+                        Volunteer for this Project
+                    </a>
+                <% } %>
+            </section>
+        <% } %>
+
         <div class="detail-meta">
             <div class="detail-meta-item">
                 <span class="detail-label">Date</span>

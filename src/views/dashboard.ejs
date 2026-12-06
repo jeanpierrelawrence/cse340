@@ -6,5 +6,27 @@
     <% if (user && user.role_name === 'admin') { %>
         <p><a href="/users" class="btn">View All Registered Users</a></p>
     <% } %>
+
+    <section class="dashboard-volunteering">
+        <h2>My Volunteered Service Projects</h2>
+
+        <% if (volunteeredProjects && volunteeredProjects.length > 0) { %>
+            <ul class="volunteer-list">
+                <% volunteeredProjects.forEach(project => { %>
+                    <li>
+                        <div>
+                            <a href="/project/<%= project.project_id %>"><strong><%= project.title %></strong></a>
+                            <span> — <%= project.organization_name %> (<%= new Date(project.project_date).toLocaleDateString() %>)</span>
+                        </div>
+                        <a href="/project/<%= project.project_id %>/unvolunteer?redirect=dashboard" class="btn btn-secondary">
+                            Remove Volunteer
+                        </a>
+                    </li>
+                <% }); %>
+            </ul>
+        <% } else { %>
+            <p>You have not volunteered for any service projects yet. <a href="/projects">Browse projects</a> to get started.</p>
+        <% } %>
+    </section>
 </main>
 <%- include('partials/footer') %>

@@ -1,5 +1,15 @@
 import { body, validationResult } from 'express-validator';
-import { getUpcomingProjects, getProjectDetails, updateProject, createProject } from '../models/projects.js';
+import {
+    getAllProjects,
+    getProjectDetails,
+    getProjectsByOrganizationId,
+    createProject,
+    updateProject,
+    addVolunteer,
+    removeVolunteer,
+    isUserVolunteering,
+    getUpcomingProjects
+} from '../models/projects.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
 import { getAllOrganizations } from '../models/organizations.js';
 
@@ -12,20 +22,22 @@ const showProjectsPage = async (req, res) => {
     res.render('projects', { title, projects });
 };
 
-const showProjectDetailsPage = async (req, res, next) => {
+const showProjectDetailsPage = async (req, res) => {
     const projectId = req.params.id;
     const projectDetails = await getProjectDetails(projectId);
+    const categories = await getCategoriesByProjectId(projectId);
 
-    if (!projectDetails) {
-        const err = new Error('Service Project Not Found');
-        err.status = 404;
-        return next(err);
+    let isVolunteering = false;
+    if (req.session && req.session.user) {
+        isVolunteering = await isUserVolunteering(req.session.user.user_id, projectId);
     }
 
-    const categories = await getCategoriesByProjectId(projectId);
-    const title = projectDetails.title;
-
-    res.render('project', { title, projectDetails, categories, theme: 'detail' });
+    res.render('project', {
+        title: projectDetails.title,
+        projectDetails,
+        categories,
+        isVolunteering
+    });
 };
 
 const projectValidation = [
@@ -105,6 +117,38 @@ const processEditProjectForm = async (req, res) => {
     res.redirect(`/project/${projectId}`);
 };
 
+const processVolunteerSignup = async (req, res) => {
+    const projectId = req.params.id;
+    const userId = req.session.user.user_id;
+
+    try {
+        await addVolunteer(userId, projectId);
+        req.flash('success', 'Thank you for volunteering for this project!');
+    } catch (error) {
+        console.error('Error signing up volunteer:', error);
+        req.flash('error', 'Unable to sign up as a volunteer. Please try again.');
+    }
+
+    res.redirect(`/project/${projectId}`);
+};
+
+const processVolunteerRemoval = async (req, res) => {
+    const projectId = req.params.id;
+    const userId = req.session.user.user_id;
+
+    try {
+        await removeVolunteer(userId, projectId);
+        req.flash('success', 'You have been removed as a volunteer from this project.');
+    } catch (error) {
+        console.error('Error removing volunteer:', error);
+        req.flash('error', 'Unable to remove volunteer signup. Please try again.');
+    }
+
+    // Redirect back to dashboard if removed from there, otherwise back to project details
+    const redirectTarget = req.query.redirect === 'dashboard' ? '/dashboard' : `/project/${projectId}`;
+    res.redirect(redirectTarget);
+};
+
 export {
     showProjectsPage,
     showProjectDetailsPage,
@@ -112,5 +156,7 @@ export {
     processNewProjectForm,
     showEditProjectForm,
     processEditProjectForm,
-    projectValidation
+    projectValidation,
+    processVolunteerSignup,
+    processVolunteerRemoval
 };

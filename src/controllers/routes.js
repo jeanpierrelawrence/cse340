@@ -17,7 +17,9 @@ import {
     processNewProjectForm,
     showEditProjectForm,
     processEditProjectForm,
-    projectValidation
+    projectValidation,
+    processVolunteerSignup,
+    processVolunteerRemoval
 } from './projects.js';
 
 import {
@@ -84,5 +86,9 @@ router.post('/login', processLoginForm);
 router.get('/logout', processLogout);
 router.get('/dashboard', requireLogin, showDashboard);
 router.get('/users', requireRole('admin'), showUsersPage);
+
+// Volunteer routes (logged-in users only)
+router.get('/project/:id/volunteer', requireLogin, processVolunteerSignup);
+router.get('/project/:id/unvolunteer', requireLogin, processVolunteerRemoval);
 
 export default router;
