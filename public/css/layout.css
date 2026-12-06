@@ -23,19 +23,22 @@ header {
   gap: 1.5rem;
 }
 
-/* Nav Brand */
 .nav-brand {
   font-family: var(--font-sans);
-  font-size: var(--text-subtitle); /* 42px */
+  font-size: var(--text-subtitle);
   font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-tight);
   line-height: var(--leading-compact);
   color: var(--color-text-main);
-  z-index: 1001; /* Keeps title above overlay */
+  z-index: 1001;
   transition: color 0.4s ease;
 }
 
-/* Desktop Links */
+.nav-brand:hover,
+.nav-brand:focus {
+  opacity: 1;
+}
+
 .nav-links {
   display: flex;
   list-style: none;
@@ -44,7 +47,7 @@ header {
 
 .nav-links a {
   font-family: var(--font-sans);
-  font-size: var(--text-body); /* 16px */
+  font-size: var(--text-body);
   font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-normal);
   color: var(--color-text-main);
@@ -55,9 +58,11 @@ header {
 .nav-links a:hover,
 .nav-links a:focus {
   opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
 }
 
-/* Hide Hamburger Menu on Desktop */
 .menu-toggle {
   display: none;
 }
@@ -83,10 +88,10 @@ footer {
   margin-top: auto;
 }
 
-/* Mobile Breakpoints & Overlay Animation */
 @media (max-width: 900px) {
   .navbar,
-  .container {
+  .container,
+  .flash-messages {
     padding-left: 2rem;
     padding-right: 2rem;
   }
@@ -95,17 +100,15 @@ footer {
 @media (max-width: 640px) {
   .navbar {
     padding: 1.5rem;
-    flex-direction: row; /* Enforces horizontal alignment */
+    flex-direction: row;
     justify-content: space-between;
     align-items: center;
   }
 
-  /* Responsive adjustment for mobile brand text */
   .nav-brand {
-    font-size: 1.5rem; /* Scaled down so it fits comfortably beside the burger icon */
+    font-size: 1.5rem;
   }
 
-  /* Two-Bar Burger Button Setup */
   .menu-toggle {
     display: flex;
     flex-direction: column;
@@ -118,10 +121,9 @@ footer {
     border: none;
     padding: 0;
     cursor: pointer;
-    z-index: 1001; /* Above full-screen overlay */
+    z-index: 1001;
   }
 
-  /* Removed default button hover color change */
   .menu-toggle:hover,
   .menu-toggle:focus {
     background: transparent;
@@ -131,11 +133,11 @@ footer {
   .menu-toggle .bar {
     display: block;
     height: 3px;
-    background-color: var(--color-text-main); /* #1C1C1C */
+    background-color: var(--color-text-main);
     border-radius: 2px;
     transform-origin: center;
-    transition: transform 0.35s cubic-bezier(0.77, 0, 0.175, 1), 
-                width 0.35s cubic-bezier(0.77, 0, 0.175, 1), 
+    transition: transform 0.35s cubic-bezier(0.77, 0, 0.175, 1),
+                width 0.35s cubic-bezier(0.77, 0, 0.175, 1),
                 background-color 0.35s ease;
   }
 
@@ -144,12 +146,11 @@ footer {
   }
 
   .menu-toggle .bar-bottom {
-    width: 60%; /* Shorter bar aligned to the right */
+    width: 60%;
   }
 
-  /* Active State - Brand & Burger Color Switch */
   .menu-toggle.is-active .bar {
-    background-color: var(--bg-creme); /* Changes to #FDFBD4 against olive background */
+    background-color: var(--bg-creme);
   }
 
   .menu-toggle.is-active .bar-top {
@@ -162,31 +163,29 @@ footer {
     transform: translateY(-5.5px) rotate(-45deg);
   }
 
-  /* Full-Screen Mobile Navigation Overlay - Bezier Slide Down */
   .nav-menu {
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
-    background-color: var(--accent-olive); /* Olive background */
+    background-color: var(--accent-olive);
     display: flex;
     justify-content: center;
     align-items: center;
-    transform: translateY(-100%); /* Start hidden above the viewport */
+    transform: translateY(-100%);
     transition: transform 0.55s cubic-bezier(0.77, 0, 0.175, 1);
     z-index: 1000;
   }
 
   .nav-menu.is-active {
-    transform: translateY(0); /* Bezier curve drop down */
+    transform: translateY(0);
   }
 
-  /* Stacked Nav Links & Pop-in Effect */
   .nav-links {
     flex-direction: column;
     align-items: center;
-    gap: 2.25rem;
+    gap: 2rem;
   }
 
   .nav-links li {
@@ -196,46 +195,35 @@ footer {
                 transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  /* Sequenced Pop-in Stagger Delays */
-  .nav-menu.is-active .nav-links li:nth-child(1) {
-    transition-delay: 0.35s;
+  .nav-menu.is-active .nav-links li {
     opacity: 1;
     transform: scale(1) translateY(0);
   }
 
-  .nav-menu.is-active .nav-links li:nth-child(2) {
-    transition-delay: 0.42s;
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-
-  .nav-menu.is-active .nav-links li:nth-child(3) {
-    transition-delay: 0.49s;
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-
-  .nav-menu.is-active .nav-links li:nth-child(4) {
-    transition-delay: 0.56s;
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
+  .nav-menu.is-active .nav-links li:nth-child(1) { transition-delay: 0.30s; }
+  .nav-menu.is-active .nav-links li:nth-child(2) { transition-delay: 0.36s; }
+  .nav-menu.is-active .nav-links li:nth-child(3) { transition-delay: 0.42s; }
+  .nav-menu.is-active .nav-links li:nth-child(4) { transition-delay: 0.48s; }
+  .nav-menu.is-active .nav-links li:nth-child(5) { transition-delay: 0.54s; }
+  .nav-menu.is-active .nav-links li:nth-child(6) { transition-delay: 0.60s; }
 
   .nav-links a {
-    font-size: 3rem; /* Large display scale */
+    font-size: 2.5rem;
     font-weight: var(--weight-bold);
     letter-spacing: var(--tracking-tight);
     line-height: var(--leading-compact);
-    color: var(--bg-creme); /* #FDFBD4 text */
+    color: var(--bg-creme);
     opacity: 1;
   }
 
   .nav-links a:hover,
   .nav-links a:focus {
-    color: var(--color-text-main); /* Dark contrast hover state */
+    color: var(--color-text-main);
+    text-decoration: none;
   }
 
-  .container {
+  .container,
+  .flash-messages {
     padding-left: 1.25rem;
     padding-right: 1.25rem;
   }

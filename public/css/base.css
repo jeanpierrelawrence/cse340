@@ -19,7 +19,6 @@ body {
   isolation: isolate;
 }
 
-/* Dedicated background layer that sits above body's background and behind all content */
 .theme-backdrop {
   position: fixed;
   inset: 0;
@@ -28,7 +27,6 @@ body {
   pointer-events: none;
 }
 
-/* Only animates when JS detects an actual theme change */
 body.theme-animate {
   background-color: var(--prev-bg, var(--color-bg));
 }
@@ -46,7 +44,7 @@ body.theme-animate .theme-backdrop {
   }
 }
 
-/* Titles: DM Sans Bold, -5% letter-spacing, compact line-height */
+/* Titles */
 h1, .title {
   font-family: var(--font-sans);
   font-size: var(--text-title);
@@ -57,7 +55,7 @@ h1, .title {
   margin-bottom: 1.5rem;
 }
 
-/* Sub-titles: DM Sans Regular, -5% letter-spacing, half size of title, compact line-height */
+/* Sub-titles */
 h2, .subtitle {
   font-family: var(--font-sans);
   font-size: var(--text-subtitle);
@@ -77,7 +75,7 @@ h3, h4 {
   margin-bottom: 1rem;
 }
 
-/* Body: DM Sans Regular, 16px, normal letter spacing, normal line height */
+/* Body */
 p {
   font-size: var(--text-body);
   font-weight: var(--weight-regular);
@@ -94,9 +92,9 @@ a {
   transition: opacity 0.2s ease, color 0.2s ease;
 }
 
-a:hover, 
+a:hover,
 a:focus {
-  color: var(--color-accent);
+  opacity: 0.72;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,11 +1,17 @@
 <%- include('partials/header') %>
 <main class="container">
     <h1><%= title %></h1>
-    <p>Welcome, <%= user.name %> (<%= user.email %>).</p>
 
-    <% if (user && user.role_name === 'admin') { %>
-        <p><a href="/users" class="btn">View All Registered Users</a></p>
-    <% } %>
+    <section class="dashboard-header">
+        <div class="dashboard-user-info">
+            <span class="detail-label">Account</span>
+            <h2><%= user.name %></h2>
+            <p><%= user.email %></p>
+        </div>
+        <% if (user && user.role_name === 'admin') { %>
+            <a href="/users" class="btn">View All Registered Users</a>
+        <% } %>
+    </section>
 
     <section class="dashboard-volunteering">
         <h2>My Volunteered Service Projects</h2>
@@ -14,9 +20,13 @@
             <ul class="volunteer-list">
                 <% volunteeredProjects.forEach(project => { %>
                     <li>
-                        <div>
-                            <a href="/project/<%= project.project_id %>"><strong><%= project.title %></strong></a>
-                            <span> — <%= project.organization_name %> (<%= new Date(project.project_date).toLocaleDateString() %>)</span>
+                        <div class="volunteer-project-info">
+                            <a href="/project/<%= project.project_id %>" class="volunteer-project-title">
+                                <%= project.title %>
+                            </a>
+                            <span class="volunteer-project-meta">
+                                <%= project.organization_name %> &bull; <%= new Date(project.project_date).toLocaleDateString() %>
+                            </span>
                         </div>
                         <a href="/project/<%= project.project_id %>/unvolunteer?redirect=dashboard" class="btn btn-secondary">
                             Remove Volunteer
@@ -25,7 +35,10 @@
                 <% }); %>
             </ul>
         <% } else { %>
-            <p>You have not volunteered for any service projects yet. <a href="/projects">Browse projects</a> to get started.</p>
+            <div class="empty-state">
+                <p>You have not volunteered for any service projects yet.</p>
+                <a href="/projects" class="btn">Browse Projects</a>
+            </div>
         <% } %>
     </section>
 </main>
