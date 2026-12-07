@@ -104,7 +104,7 @@ const getProjectsByCategoryId = async (categoryId) => {
 
 const createProject = async (title, description, location, date, organizationId) => {
     const query = `
-      INSERT INTO project (title, description, location, date, organization_id)
+      INSERT INTO project (title, description, location, project_date, organization_id)
       VALUES ($1, $2, $3, $4, $5)
       RETURNING project_id;
     `;
@@ -126,7 +126,7 @@ const createProject = async (title, description, location, date, organizationId)
 const updateProject = async (projectId, title, description, location, date, organizationId) => {
     const query = `
       UPDATE project
-      SET title = $1, description = $2, location = $3, date = $4, organization_id = $5
+      SET title = $1, description = $2, location = $3, project_date = $4, organization_id = $5
       WHERE project_id = $6
       RETURNING project_id;
     `;

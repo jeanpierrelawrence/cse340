@@ -1,3 +1,16 @@
+/* Shared surface treatment */
+.card,
+.detail-card,
+.dashboard-header,
+.volunteer-list li,
+.empty-state,
+.table-wrapper,
+.form-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
 /* Buttons */
 button,
 .btn {
@@ -29,6 +42,12 @@ button:focus,
   transform: translateY(-2px);
 }
 
+button:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--color-text-main);
+  outline-offset: 4px;
+}
+
 /* Secondary / Outline Button (used for Remove Volunteer, Cancel, etc.) */
 .btn-secondary {
   background-color: transparent;
@@ -47,23 +66,20 @@ button:focus,
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
-  margin-top: 1rem;
+  gap: var(--space-base);
+  margin-top: var(--space-base);
 }
 
 /* Cards & Grids */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2rem;
-  margin-top: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: var(--space-xl);
+  margin-top: var(--space-2xl);
 }
 
 .card {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 2.5rem;
+  padding: var(--space-2xl);
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -92,15 +108,12 @@ button:focus,
 
 /* Detail Card */
 .detail-card {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 3rem;
-  margin-top: 1.5rem;
+  padding: var(--space-3xl);
+  margin-top: var(--space-lg);
   margin-bottom: 3.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--space-lg);
 }
 
 .detail-meta {
@@ -114,7 +127,7 @@ button:focus,
 .detail-meta-item {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--space-xs);
 }
 
 .detail-label {
@@ -127,8 +140,8 @@ button:focus,
 
 /* Project Volunteer Box */
 .volunteer-section {
-  margin-top: 0.5rem;
-  padding-top: 1.5rem;
+  margin-top: var(--space-sm);
+  padding-top: var(--space-lg);
   border-top: 1px solid var(--color-border);
   display: flex;
   flex-wrap: wrap;
@@ -156,16 +169,13 @@ button:focus,
 
 /* Dashboard Layout */
 .dashboard-header {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 2.5rem;
-  margin-bottom: 3rem;
+  padding: var(--space-2xl);
+  margin-bottom: var(--space-3xl);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 1.5rem;
+  gap: var(--space-lg);
 }
 
 .dashboard-user-info {
@@ -180,7 +190,7 @@ button:focus,
 }
 
 .dashboard-volunteering {
-  margin-top: 2rem;
+  margin-top: var(--space-xl);
 }
 
 .volunteer-list {
@@ -192,15 +202,12 @@ button:focus,
 }
 
 .volunteer-list li {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
   padding: 1.75rem 2.25rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 1.5rem;
+  gap: var(--space-lg);
   transition: transform 0.2s ease;
 }
 
@@ -232,11 +239,8 @@ button:focus,
 }
 
 .empty-state {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 2.5rem;
-  margin-top: 1.5rem;
+  padding: var(--space-2xl);
+  margin-top: var(--space-lg);
 }
 
 .empty-state p {
@@ -245,11 +249,8 @@ button:focus,
 
 /* Admin Users Table */
 .table-wrapper {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
   overflow-x: auto;
-  margin-top: 2rem;
+  margin-top: var(--space-xl);
 }
 
 .data-table {
@@ -283,22 +284,22 @@ button:focus,
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   padding: 0.35rem 0.85rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background-color: var(--color-primary);
   color: var(--color-text-main);
 }
 
 /* Section Headings & Intro */
 .section-heading {
-  margin-top: 3rem;
-  margin-bottom: 1.5rem;
+  margin-top: var(--space-3xl);
+  margin-bottom: var(--space-lg);
 }
 
 .main-logo {
   max-width: 100%;
   max-height: 480px;
   object-fit: contain;
-  margin-top: 2.5rem;
+  margin-top: var(--space-2xl);
   border-radius: var(--radius-md);
 }
 
@@ -346,8 +347,8 @@ button:focus,
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
 }
 
 .category-tag {
@@ -379,11 +380,11 @@ button:focus,
 .flash-messages {
   width: 100%;
   max-width: 1600px;
-  margin: 0 auto 1.5rem auto;
+  margin: 0 auto var(--space-lg) auto;
   padding: 0 4rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--space-md);
 }
 
 .flash-message {
@@ -402,20 +403,17 @@ button:focus,
 
 /* Forms */
 .form-card {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 2.5rem;
+  padding: var(--space-2xl);
   max-width: 680px;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--space-lg);
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-sm);
 }
 
 .form-group label {
@@ -432,8 +430,8 @@ button:focus,
   font-size: var(--text-body);
   color: var(--color-text-main);
   background-color: var(--color-bg);
-  border: 2px solid var(--color-border);
-  border-radius: 0.5rem;
+  border: 2px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
   padding: 0.85rem 1rem;
   transition: border-color 0.2s ease;
 }
@@ -445,11 +443,42 @@ button:focus,
   border-color: var(--color-text-main);
 }
 
+.form-group input:focus-visible,
+.form-group textarea:focus-visible,
+.form-group select:focus-visible {
+  outline: 2px solid var(--color-text-main);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .data-table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .data-table th,
+  .data-table td {
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 640px) {
   .detail-card,
   .dashboard-header,
   .volunteer-list li,
-  .form-card {
+  .form-card,
+  .card,
+  .empty-state {
     padding: 1.5rem;
+  }
+
+  .detail-meta {
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  }
+
+  .form-card {
+    width: 100%;
+    min-width: 0;
   }
 }

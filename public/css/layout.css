@@ -15,12 +15,12 @@ header {
   width: 100%;
   max-width: 1600px;
   margin: 0 auto;
-  padding: 2.5rem 4rem;
+  padding: var(--space-2xl) var(--space-4xl);
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: nowrap;
-  gap: 1.5rem;
+  gap: var(--space-lg);
 }
 
 .nav-brand {
@@ -42,7 +42,7 @@ header {
 .nav-links {
   display: flex;
   list-style: none;
-  gap: 2.5rem;
+  gap: var(--space-2xl);
 }
 
 .nav-links a {
@@ -71,8 +71,8 @@ header {
 .container {
   width: 100%;
   max-width: 1600px;
-  margin: 1rem auto 4rem auto;
-  padding: 0 4rem;
+  margin: var(--space-base) auto var(--space-4xl) auto;
+  padding: 0 var(--space-4xl);
   flex: 1;
 }
 
@@ -80,43 +80,66 @@ header {
 footer {
   background-color: transparent;
   text-align: center;
-  padding: 4rem 2rem;
-  color: var(--color-text-main);
+  padding: var(--space-4xl) var(--space-xl);
+  color: var(--color-text-muted);
   font-size: var(--text-body);
   font-weight: var(--weight-regular);
-  opacity: 0.7;
   margin-top: auto;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .navbar,
   .container,
   .flash-messages {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    padding-left: var(--space-xl);
+    padding-right: var(--space-xl);
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .nav-brand {
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+  }
+
+  .nav-menu {
+    flex: 1 1 100%;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem clamp(1rem, 2.5vw, 1.5rem);
   }
 }
 
 @media (max-width: 640px) {
   .navbar {
-    padding: 1.5rem;
+    padding: var(--space-lg);
     flex-direction: row;
+    flex-wrap: nowrap;
     justify-content: space-between;
     align-items: center;
+    gap: var(--space-md);
   }
 
   .nav-brand {
-    font-size: 1.5rem;
+    min-width: 0;
+    font-size: clamp(1rem, 4.7vw, 1.35rem);
+    white-space: nowrap;
   }
 
   .menu-toggle {
     display: flex;
+    flex: 0 0 44px;
     flex-direction: column;
     justify-content: center;
     align-items: flex-end;
     gap: 8px;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
     background: transparent;
     border: none;
     padding: 0;
@@ -150,7 +173,7 @@ footer {
   }
 
   .menu-toggle.is-active .bar {
-    background-color: var(--bg-creme);
+    background-color: var(--color-text-main);
   }
 
   .menu-toggle.is-active .bar-top {
@@ -169,30 +192,35 @@ footer {
     left: 0;
     width: 100vw;
     height: 100vh;
-    background-color: var(--accent-olive);
+    height: 100dvh;
+    overflow-y: auto;
+    padding: 5rem 1.25rem;
+    background-color: var(--color-primary);
     display: flex;
     justify-content: center;
     align-items: center;
+    visibility: hidden;
     transform: translateY(-100%);
     transition: transform 0.55s cubic-bezier(0.77, 0, 0.175, 1);
     z-index: 1000;
   }
 
   .nav-menu.is-active {
+    visibility: visible;
     transform: translateY(0);
   }
 
   .nav-links {
     flex-direction: column;
     align-items: center;
-    gap: 2rem;
+    gap: clamp(1rem, 4vh, 2rem);
   }
 
   .nav-links li {
     opacity: 0;
     transform: scale(0.85) translateY(15px);
-    transition: opacity 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
-                transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .nav-menu.is-active .nav-links li {
@@ -208,11 +236,14 @@ footer {
   .nav-menu.is-active .nav-links li:nth-child(6) { transition-delay: 0.60s; }
 
   .nav-links a {
-    font-size: 2.5rem;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    font-size: clamp(1.5rem, 8vw, 2.5rem);
     font-weight: var(--weight-bold);
     letter-spacing: var(--tracking-tight);
     line-height: var(--leading-compact);
-    color: var(--bg-creme);
+    color: var(--color-text-main);
     opacity: 1;
   }
 
@@ -226,5 +257,9 @@ footer {
   .flash-messages {
     padding-left: 1.25rem;
     padding-right: 1.25rem;
+  }
+
+  footer {
+    padding: var(--space-2xl) 1.25rem;
   }
 }
